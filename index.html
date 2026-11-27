@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Север Люкс — мойка и детейлинг в Вологде, 6 адресов</title>
+<meta name="description" content="Сеть автомоек «Север Люкс» в Вологде: мойка, евромойка, полировка, химчистка салона, подготовка к продаже. 6 адресов, две мойки круглосуточно. Единый номер 26-46-46.">
+<link rel="preload" href="assets/fonts/montserrat-cyrillic-300.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/img/hero-bmw-hd.jpg?v=3" as="image">
+<link rel="stylesheet" href="styles.css?v=15">
+<!-- Yandex.Metrika: вставить код счётчика сюда. shortcut: на демо грузится без согласия; на боевом сайте запускать только после «Принять» в cookie-баннере (152-ФЗ) -->
+</head>
+<body>
+
+<header class="bar">
+  <a class="logo rise" href="#top" aria-label="Север Люкс, наверх"><span class="logo__mark">СЛ</span><span class="logo__name">Север Люкс</span></a>
+  <nav class="nav rise" aria-label="Разделы">
+    <a href="#services">Услуги</a>
+    <a href="#photos">Фото</a>
+    <a href="#addresses">Адреса</a>
+    <a class="nav__tel" href="tel:+78172264646">26-46-46</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="top">
+  <img class="hero__photo" src="assets/img/hero-bmw-hd.jpg?v=3" alt="Чёрный BMW после мойки в боксе Север Люкс" fetchpriority="high">
+  <div class="hero__content">
+    <h1 class="hero__title rise">Блеск как<br>с&nbsp;завода</h1>
+    <p class="hero__sub rise">Мойка и&nbsp;детейлинг в&nbsp;Вологде. Шесть моек, две работают круглосуточно.</p>
+    <div class="hero__cta rise">
+      <a class="btn btn--solid" href="tel:+78172264646"><span class="btn__fill"></span><span class="btn__label">Записаться на&nbsp;мойку</span></a>
+      <a class="btn btn--ghost" href="https://apps.apple.com/ru/app/id1548887585" target="_blank" rel="noopener"><span class="btn__fill"></span><span class="btn__label">Скачать для iPhone</span></a>
+    </div>
+    <p class="hero__note rise">Единый номер 26-46-46, мойка кузова от&nbsp;140&nbsp;₽</p>
+  </div>
+  <!-- сигнатура: листаем шесть моек, как счётчик слайдов -->
+  <div class="spot rise" role="group" aria-label="Наши мойки">
+    <div class="spot__top">
+      <p class="spot__count">Адрес <b class="spot__i">1</b> из&nbsp;6</p>
+      <div class="spot__nav">
+        <button class="spot__btn spot__prev" type="button" aria-label="Предыдущий адрес"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+        <button class="spot__btn spot__next" type="button" aria-label="Следующий адрес"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+    <!-- все мойки лежат в одной ячейке сетки: высота по самой длинной, стрелки не прыгают -->
+    <div class="spot__body" aria-live="polite">
+      <div class="spot__item is-on">
+      <span class="spot__addr">Козлёнская,&nbsp;115</span>
+      <span class="spot__meta">Круглосуточно, Хорошее место 2026 на&nbsp;Яндекс Картах</span>
+      <a class="spot__tel" href="tel:+79005575566">+7&nbsp;900&nbsp;557-55-66</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="services__head">
+    <h2 class="rise">Мойка, салон<br>и&nbsp;полировка</h2>
+    <p class="rise">Бесконтактная мойка, робот, ручная евромойка на&nbsp;немецкой химии Koch. Плюс всё, что делают в&nbsp;детейлинг-студии: от&nbsp;озона в&nbsp;салоне до&nbsp;восстановительной полировки.</p>
+  </div>
+  <div class="tabs rise" role="tablist" aria-label="Группы услуг">
+    <button class="tab" role="tab" type="button" id="t-wash" aria-controls="p-wash" aria-selected="true">Мойка</button>
+    <button class="tab" role="tab" type="button" id="t-salon" aria-controls="p-salon" aria-selected="false" tabindex="-1">Салон</button>
+    <button class="tab" role="tab" type="button" id="t-polish" aria-controls="p-polish" aria-selected="false" tabindex="-1">Полировка</button>
+    <button class="tab" role="tab" type="button" id="t-sale" aria-controls="p-sale" aria-selected="false" tabindex="-1">К&nbsp;продаже</button>
+  </div>
+
+  <div class="panel rise" role="tabpanel" id="p-wash" aria-labelledby="t-wash">
+    <figure class="ba ba--body">
+      <div class="ba__frame">
+      <img class="ba__after" src="assets/img/body-after.jpg" alt="После: чистый чёрный Nissan Patrol" loading="lazy">
+      <div class="ba__before"><img src="assets/img/body-before.jpg" alt="До: тот же Nissan Patrol в грязи" loading="lazy"></div>
+      <span class="ba__tag ba__tag--l">До</span><span class="ba__tag ba__tag--r">После</span>
+      <span class="ba__line" aria-hidden="true"><span class="ba__knob"></span></span>
+      <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Сдвиньте, чтобы сравнить до и после">
+      </div>
+      <figcaption>Nissan Patrol до и&nbsp;после мойки. Фото со&nbsp;страницы Север Люкс ВКонтакте</figcaption>
+    </figure>
+    <div>
+    <ul class="price">
+      <li><span>Мойка кузова</span><b>от&nbsp;140&nbsp;₽</b></li>
+      <li><span>Робот-мойка, без&nbsp;оператора</span></li>
+      <li><span>Евромойка, три фазы</span></li>
+      <li><span>Бережная двухфазная мойка</span></li>
+      <li><span>Моторный отсек</span><b>400&nbsp;₽</b></li>
+      <li><span>Чернение резины</span><b>от&nbsp;150&nbsp;₽</b></li>
+    </ul>
+    <p class="price__note">Шиномонтаж на&nbsp;Пошехонском шоссе,&nbsp;14а</p>
+    </div>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-salon" aria-labelledby="t-salon" hidden>
+    <figure class="ba ba--salon">
+      <div class="ba__frame">
+      <img class="ba__after" src="assets/img/salon-after.jpg" alt="После: чистые сиденья и консоль" loading="lazy">
+      <div class="ba__before"><img src="assets/img/salon-before.jpg" alt="До: грязный пол и сиденья в салоне" loading="lazy"></div>
+      <span class="ba__tag ba__tag--l">До</span><span class="ba__tag ba__tag--r">После</span>
+      <span class="ba__line" aria-hidden="true"><span class="ba__knob"></span></span>
+      <input class="ba__range" type="range" min="0" max="100" value="50" aria-label="Сдвиньте, чтобы сравнить до и после">
+      </div>
+      <figcaption>Комплексная уборка салона. Фото со&nbsp;страницы Север Люкс ВКонтакте</figcaption>
+    </figure>
+    <ul class="price">
+      <li><span>Комплексная уборка</span><b>от&nbsp;450&nbsp;₽</b></li>
+      <li><span>Химчистка салона</span><b>по&nbsp;осмотру</b></li>
+      <li><span>Озонирование</span><b>от&nbsp;250&nbsp;₽</b></li>
+      <li><span>Сухой туман от&nbsp;запахов</span></li>
+      <li><span>Кондиционер для кожи</span><b>от&nbsp;300&nbsp;₽</b></li>
+    </ul>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-polish" aria-labelledby="t-polish" hidden>
+    <!-- одна крыша, отполированная наполовину: граница по антенне, без ползунка -->
+    <figure class="ba ba--static">
+      <div class="ba__frame">
+      <img src="assets/img/polish.jpg" alt="Крыша жёлтой машины: слева мутный лак до полировки, справа зеркальный после" loading="lazy">
+      <span class="ba__tag ba__tag--l">До</span><span class="ba__tag ba__tag--r">После</span>
+      <span class="ba__line" aria-hidden="true"></span>
+      </div>
+      <figcaption>Одна крыша, половина отполирована. Фото Север Люкс</figcaption>
+    </figure>
+    <ul class="price">
+      <li><span>Восстановительная полировка</span><b>по&nbsp;осмотру</b></li>
+      <li><span>Локальная полировка царапин</span></li>
+      <li><span>Полировка фар</span></li>
+      <li><span>Воск, горячий и&nbsp;холодный</span></li>
+    </ul>
+  </div>
+
+  <div class="panel" role="tabpanel" id="p-sale" aria-labelledby="t-sale" hidden>
+    <figure class="ba ba--photo">
+      <div class="ba__frame">
+      <img src="assets/img/mustang.jpg" alt="Красный Ford Mustang в боксе Север Люкс" loading="lazy">
+      </div>
+      <figcaption>Бокс на&nbsp;Козлёнской, фото из&nbsp;Яндекс Карт</figcaption>
+    </figure>
+    <div class="sale">
+      <p class="sale__lead">Кузов, салон, багажник, диски и&nbsp;моторный отсек за&nbsp;один заезд. Чистая машина на&nbsp;фото в&nbsp;объявлении продаётся быстрее и&nbsp;дороже.</p>
+      <ul class="price">
+        <li><span>Подготовка к&nbsp;продаже</span><b>по&nbsp;осмотру</b></li>
+        <li><span>Подготовка «Плюс»</span><b>по&nbsp;осмотру</b></li>
+      </ul>
+    </div>
+  </div>
+  <p class="services__note rise">Цены для легковых, у&nbsp;кроссоверов и&nbsp;внедорожников выше. Точную стоимость назовёт администратор.</p>
+</section>
+
+<section class="photos" id="photos">
+  <div class="photos__big"><img src="assets/img/foam-black.jpg" alt="Чёрный кроссовер в пене в боксе Север Люкс" loading="lazy"></div>
+  <div class="photos__text">
+    <h2 class="rise">Наши боксы</h2>
+    <p class="rise">Фото гостей и&nbsp;сотрудников из&nbsp;Яндекс Карт.</p>
+    <dl class="rating">
+      <div class="rise"><dt>4,7</dt><dd>Козлёнская,&nbsp;115<br>948&nbsp;оценок</dd></div>
+      <div class="rise"><dt>4,7</dt><dd>Чернышевского,&nbsp;60<br>617&nbsp;оценок</dd></div>
+    </dl>
+  </div>
+  <div class="photos__row">
+    <img class="photos__building" src="assets/img/building-hd.jpg" alt="Здание мойки Север Люкс с воротами боксов" loading="lazy">
+    <img src="assets/img/foam-white.jpg" alt="Белый внедорожник в пене" loading="lazy">
+    <img src="assets/img/mustang.jpg" alt="Красный Ford Mustang в боксе" loading="lazy">
+  </div>
+</section>
+
+<section class="wait" id="wait">
+  <div class="wait__media"><img src="assets/img/lounge.jpg" alt="Зона ожидания с диванами и стойкой администратора" loading="lazy"></div>
+  <div class="wait__text">
+    <h2 class="rise">Пока моем,<br>есть кофе</h2>
+    <ul class="wait__list">
+      <li class="rise"><b>Кофе</b>Американо, капучино, латте, горячий шоколад</li>
+      <li class="rise"><b>Wi&#8209;Fi</b>Бесплатный, в&nbsp;зоне ожидания</li>
+      <li class="rise"><b>Витрина</b>Автохимия, салфетки и&nbsp;ароматизаторы с&nbsp;собой</li>
+    </ul>
+  </div>
+</section>
+
+<section class="addresses" id="addresses">
+  <div class="addresses__head">
+    <h2 class="rise">Шесть моек<br>по&nbsp;Вологде</h2>
+    <p class="rise">Единый номер <a href="tel:+78172264646">26-46-46</a> или телефон нужной мойки.</p>
+  </div>
+  <ul class="addr">
+    <li class="rise"><span class="addr__n">1</span><div class="addr__a">Козлёнская,&nbsp;115<small>Круглосуточно</small></div><a class="addr__t" href="tel:+79005575566">+7&nbsp;900&nbsp;557-55-66</a><a class="addr__r" href="https://yandex.ru/maps/?rtext=~%D0%92%D0%BE%D0%BB%D0%BE%D0%B3%D0%B4%D0%B0%2C%20%D0%9A%D0%BE%D0%B7%D0%BB%D1%91%D0%BD%D1%81%D0%BA%D0%B0%D1%8F%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%2C%20115&amp;rtt=auto" target="_blank" rel="noopener">Маршрут</a></li>
+    <li class="rise"><span class="addr__n">2</span><div class="addr__a">Чернышевского,&nbsp;60<small>Круглосуточно</small></div><a class="addr__t" href="tel:+79115011303">+7&nbsp;911&nbsp;501-13-03</a><a class="addr__r" href="https://yandex.ru/maps/?rtext=~%D0%92%D0%BE%D0%BB%D0%BE%D0%B3%D0%B4%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%A7%D0%B5%D1%80%D0%BD%D1%8B%D1%88%D0%B5%D0%B2%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2060&amp;rtt=auto" target="_blank" rel="noopener">Маршрут</a></li>
+    <li class="rise"><span class="addr__n">3</span><div class="addr__a">Советский проспект,&nbsp;134</div><a class="addr__t" href="tel:+79535227555">+7&nbsp;953&nbsp;522-75-55</a><a class="addr__r" href="https://yandex.ru/maps/?rtext=~%D0%92%D0%BE%D0%BB%D0%BE%D0%B3%D0%B4%D0%B0%2C%20%D0%A1%D0%BE%D0%B2%D0%B5%D1%82%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%20134&amp;rtt=auto" target="_blank" rel="noopener">Маршрут</a></li>
+    <li class="rise"><span class="addr__n">4</span><div class="addr__a">Пошехонское шоссе,&nbsp;14а<small>Есть шиномонтаж</small></div><a class="addr__t" href="tel:+79005051425">+7&nbsp;900&nbsp;505-14-25</a><a class="addr__r" href="https://yandex.ru/maps/?rtext=~%D0%92%D0%BE%D0%BB%D0%BE%D0%B3%D0%B4%D0%B0%2C%20%D0%9F%D0%BE%D1%88%D0%B5%D1%85%D0%BE%D0%BD%D1%81%D0%BA%D0%BE%D0%B5%20%D1%88%D0%BE%D1%81%D1%81%D0%B5%2C%2014%D0%B0&amp;rtt=auto" target="_blank" rel="noopener">Маршрут</a></li>
+    <li class="rise"><span class="addr__n">5</span><div class="addr__a">Застроечный переулок,&nbsp;4</div><a class="addr__t" href="tel:+79005083388">+7&nbsp;900&nbsp;508-33-88</a><a class="addr__r" href="https://yandex.ru/maps/?rtext=~%D0%92%D0%BE%D0%BB%D0%BE%D0%B3%D0%B4%D0%B0%2C%20%D0%97%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B5%D1%87%D0%BD%D1%8B%D0%B9%20%D0%BF%D0%B5%D1%80%D0%B5%D1%83%D0%BB%D0%BE%D0%BA%2C%204&amp;rtt=auto" target="_blank" rel="noopener">Маршрут</a></li>
+    <li class="rise"><span class="addr__n">6</span><div class="addr__a">Конева,&nbsp;17<small>ТЦ «Меридиан»</small></div><a class="addr__t" href="tel:+79535201117">+7&nbsp;953&nbsp;520-11-17</a><a class="addr__r" href="https://yandex.ru/maps/?rtext=~%D0%92%D0%BE%D0%BB%D0%BE%D0%B3%D0%B4%D0%B0%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%9A%D0%BE%D0%BD%D0%B5%D0%B2%D0%B0%2C%2017&amp;rtt=auto" target="_blank" rel="noopener">Маршрут</a></li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__main">
+    <a class="foot__tel" href="tel:+78172264646">26-46-46</a>
+    <a href="https://vk.ru/sever_lux35" target="_blank" rel="noopener">ВКонтакте</a>
+    <a href="https://apps.apple.com/ru/app/id1548887585" target="_blank" rel="noopener">Приложение для iPhone</a>
+  </div>
+  <div class="foot__legal">
+    <span>ООО/ИП ___________, ОГРН(ИП) ___________, ИНН ___________</span>
+    <a href="#" data-todo="страница политики ПДн">Политика обработки персональных данных</a>
+    <span>Демо-версия сайта для сети автомоек «Север Люкс»</span>
+  </div>
+</footer>
+
+<a class="callbar" href="tel:+78172264646">Записаться: 26-46-46</a>
+
+<div class="cookie" hidden>
+  <p>Сайт использует cookie, чтобы работать корректно. Подробнее в&nbsp;<a href="#" data-todo="страница политики cookie">политике cookie</a>.</p>
+  <button class="btn btn--solid cookie__ok" type="button"><span class="btn__fill"></span><span class="btn__label">Принять</span></button>
+</div>
+
+<script src="script.js?v=5"></script>
+</body>
+</html>
