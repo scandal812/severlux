@@ -1,0 +1,291 @@
+/* Север Люкс. Токены: Montserrat 300 (заголовки, как у референса Brooklands; отступ от TYP-01 по просьбе босса) + Wix Madefor Text 400; #0E0E0F / #EEEEEC / #B5352E (приглушённый красный «СЛ»); easing (.22,1,.36,1); радиус 999px или 0; шаг 8/16/24/40/64/120 */
+@font-face{font-family:"DSP";src:url(assets/fonts/montserrat-latin-300.woff2) format("woff2");font-weight:300 500;font-display:swap}
+@font-face{font-family:"DSP";src:url(assets/fonts/montserrat-cyrillic-300.woff2) format("woff2");font-weight:300 500;font-display:swap;unicode-range:U+0400-04FF,U+2116}
+@font-face{font-family:"WMT";src:url(assets/fonts/wixt-400-lat.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"WMT";src:url(assets/fonts/wixt-400-cyr.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0400-04FF,U+2116}
+
+:root{
+  --ink:#0E0E0F; --paper:#EEEEEC; --accent:#B5352E; --accent-text:#DB5A50; /* тот же красный светлее: мелкий текст на тёмном, контраст ≥4.5 */
+  --surface:#161617; --line:rgba(238,238,236,.14);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --s1:8px; --s2:16px; --s3:24px; --s4:40px; --s5:64px; --s6:120px;
+  --side:clamp(16px,4vw,64px);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--ink);color:var(--paper);font-family:"WMT",system-ui,sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+img{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:"DSP","WMT",system-ui,sans-serif;font-weight:300;text-wrap:balance;hyphens:none}
+h2{font-size:clamp(2.2rem,5.2vw,5rem);line-height:.94;letter-spacing:-.035em}
+h3{font-size:clamp(22px,2vw,30px);line-height:1.05;letter-spacing:-.02em}
+p{font-size:clamp(15px,1.1vw,18px);line-height:1.6;max-width:54ch;text-wrap:pretty}
+section{position:relative}
+
+/* Кнопки: заливка 500 мс, текст 320 мс, подъём 620 мс */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border-radius:999px;text-decoration:none;font:inherit;font-size:16px;cursor:pointer;border:0;transition:transform 620ms var(--ease)}
+.btn__fill{position:absolute;inset:0;transform:scaleX(0);transform-origin:left;transition:transform 500ms var(--ease)}
+.btn__label{position:relative;z-index:2;transition:color 320ms var(--ease)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover .btn__fill{transform:scaleX(1)}
+.btn--solid{background:var(--accent);color:var(--paper)}
+.btn--solid:hover .btn__label{color:var(--ink)}
+.btn--solid .btn__fill{background:var(--paper)}
+.btn--ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 1px rgba(238,238,236,.5)}
+.btn--ghost .btn__fill{background:var(--paper)}
+.btn--ghost:hover .btn__label{color:var(--ink)}
+a:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Шапка */
+.bar{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:20px var(--side);pointer-events:none}
+.bar>*{pointer-events:auto}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:"DSP";font-size:17px;letter-spacing:-.01em}
+.logo__mark{display:grid;place-items:center;width:44px;height:44px;border-radius:999px;background:var(--paper);color:var(--ink);font-size:15px;letter-spacing:-.04em}
+.nav{display:flex;gap:2px;padding:6px;border-radius:999px;background:rgba(14,14,15,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav a{font-size:15px;text-decoration:none;padding:10px 14px;border-radius:999px;transition:background 320ms var(--ease)}
+.nav a:hover{background:rgba(238,238,236,.1)}
+.nav__tel{color:var(--accent-text)}
+
+/* Первый экран, схема A: BMW в боксе во весь кадр, текст в левом нижнем углу, справа счётчик моек (как у Brooklands) */
+.hero{height:100svh;min-height:600px;overflow:hidden;isolation:isolate;--shadow:0 1px 3px rgba(0,0,0,.9),0 2px 14px rgba(0,0,0,.7),0 0 36px rgba(0,0,0,.55)}
+.hero__photo{position:absolute;inset:0;object-position:50% 62%;filter:saturate(.8) contrast(1.08) brightness(.8)}
+/* размытие снизу вместо затемнения (IMG-06) */
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(to top,#000 0%,transparent 44%);mask-image:linear-gradient(to top,#000 0%,transparent 44%)}
+.hero__content{position:absolute;left:var(--side);bottom:var(--s5);z-index:2;max-width:min(720px,58vw);text-shadow:var(--shadow)}
+.hero__title{text-shadow:0 2px 4px rgba(0,0,0,.75),0 4px 24px rgba(0,0,0,.7),0 0 60px rgba(0,0,0,.5);font-size:clamp(3rem,7.6vw,8.8rem);line-height:.88;letter-spacing:-.045em;margin-bottom:var(--s3)}
+.hero__sub{max-width:40ch;margin-bottom:var(--s3)}
+.hero__cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero__note{margin-top:14px;font-size:13px;opacity:.75}
+.logo{padding:6px 18px 6px 6px;border-radius:999px;background:rgba(14,14,15,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+
+/* Счётчик моек: «Мойка 1 из 6» + стрелки */
+.spot{position:absolute;right:var(--side);bottom:var(--s5);z-index:2;width:min(340px,30vw);text-shadow:var(--shadow)}
+.spot__top{display:flex;justify-content:space-between;align-items:center;padding-bottom:14px;margin-bottom:var(--s2);border-bottom:1px solid rgba(238,238,236,.4)}
+.spot__count{font-size:15px;opacity:.85}
+.spot__count b{font-family:"DSP";font-weight:300;font-size:28px;letter-spacing:-.03em;margin:0 2px;color:var(--paper)}
+.spot__nav{display:flex;gap:8px}
+.spot__btn{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:999px;background:rgba(14,14,15,.35);box-shadow:inset 0 0 0 1px rgba(238,238,236,.5);color:var(--paper);cursor:pointer;transition:box-shadow 320ms var(--ease)}
+.spot__btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform 520ms var(--ease)}
+.spot__btn:hover{box-shadow:inset 0 0 0 1px var(--paper)}
+.spot__prev:hover svg{transform:translateX(-3px)}
+.spot__next:hover svg{transform:translateX(3px)}
+.spot__btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.spot__addr{display:block;font-family:"DSP";font-size:clamp(24px,2.2vw,34px);line-height:1.05;letter-spacing:-.025em}
+.spot__meta{display:block;margin-top:8px;font-size:14px;line-height:1.45;opacity:.75;text-wrap:balance}
+.spot__tel{text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 16px rgba(0,0,0,.8);display:inline-flex;align-items:center;min-height:44px;color:var(--accent-text);text-decoration:none;font-size:15px}
+.spot__body{display:grid}
+.spot__item{grid-area:1/1;visibility:hidden}
+.spot__item.is-on{visibility:visible;animation:swap 620ms var(--ease)}
+@keyframes swap{from{opacity:0;filter:blur(10px);transform:translateY(10px)}}
+
+/* Услуги */
+.services{padding:var(--s6) var(--side) var(--s5)}
+.services__head{display:grid;grid-template-columns:1fr 1fr;gap:var(--s4);align-items:end;margin-bottom:var(--s5)}
+.services__head p{opacity:.75;justify-self:end}
+/* Вкладки: подчёркивание выезжает слева */
+.tabs{display:flex;gap:var(--s4);margin-bottom:var(--s4);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tab{position:relative;flex:none;min-height:56px;padding:0;border:0;background:none;color:var(--paper);font-family:"DSP";font-weight:300;font-size:clamp(20px,1.9vw,28px);letter-spacing:-.02em;opacity:.45;cursor:pointer;transition:opacity 320ms var(--ease)}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform 500ms var(--ease)}
+.tab:hover{opacity:.8}
+.tab[aria-selected="true"]{opacity:1}
+.tab[aria-selected="true"]::after{transform:scaleX(1)}
+.tab:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+
+/* Панель: слева до/после, справа прайс */
+.panel{display:grid;grid-template-columns:7fr 5fr;gap:var(--s5);align-items:start}
+.panel[hidden]{display:none}
+.panel.is-swap{animation:swap 700ms var(--ease)}
+
+/* До/после: «до» лежит сверху и обрезается по ползунку */
+.ba{margin:0;--pos:50%}
+.ba__frame{position:relative;aspect-ratio:3/2;overflow:hidden}
+.ba__before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba img{filter:saturate(.85) contrast(1.05)}
+.ba--body img{object-position:42% 55%}
+.ba--salon img{object-position:50% 58%}
+.ba--static{--pos:48%}
+.ba--photo img{object-position:50% 62%}
+.ba__tag{position:absolute;top:var(--s2);z-index:2;padding:6px 14px;border-radius:999px;background:rgba(14,14,15,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:12px;text-transform:uppercase;letter-spacing:.16em}
+.ba__tag--l{left:var(--s2)}
+.ba__tag--r{right:var(--s2)}
+.ba__line{position:absolute;top:0;bottom:0;left:var(--pos);z-index:2;width:2px;margin-left:-1px;background:var(--paper);pointer-events:none}
+.ba__knob{position:absolute;top:50%;left:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:999px;background:var(--paper);transition:transform 520ms var(--ease)}
+.ba__knob::before,.ba__knob::after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border:solid var(--ink);border-width:0 0 2px 2px}
+.ba__knob::before{left:13px;transform:rotate(45deg)}
+.ba__knob::after{right:13px;transform:rotate(-135deg)}
+.ba:hover .ba__knob{transform:scale(1.08)}
+/* range — для клавиатуры и скринридера; мышь и палец ловит JS на рамке */
+.ba__range{position:absolute;inset:0;z-index:3;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.ba--body .ba__frame,.ba--salon .ba__frame{cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ba__frame img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+.ba__frame:has(.ba__range:focus-visible) .ba__knob{box-shadow:0 0 0 3px var(--accent)}
+.ba figcaption{margin-top:12px;font-size:13px;line-height:1.5;opacity:.55}
+
+/* Прайс: крупные цены дисплейным шрифтом */
+.price li{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding:18px 0;border-top:1px solid var(--line)}
+.price li:last-child{border-bottom:1px solid var(--line)}
+.price span{font-size:17px;line-height:1.35;opacity:.85}
+.price b{flex:none;font-family:"DSP";font-weight:300;font-size:clamp(20px,1.8vw,26px);letter-spacing:-.02em;color:var(--accent-text);white-space:nowrap}
+.price__note{margin-top:12px;font-size:13px;opacity:.5}
+.sale__lead{margin-bottom:var(--s4);opacity:.8}
+.services__note{margin-top:var(--s4);font-size:13px;opacity:.6}
+
+/* Фото с моек */
+.photos{display:grid;grid-template-columns:5fr 6fr;grid-template-rows:auto 1fr;min-height:100svh}
+.photos__big{grid-row:1/3;min-height:100svh}
+.photos__big img{transition:transform 900ms var(--ease)}
+.photos__big:hover img{transform:scale(1.03)}
+.photos__big{overflow:hidden}
+.photos__text{padding:var(--s6) var(--side) var(--s4)}
+.photos__text p{margin:var(--s3) 0 var(--s4);opacity:.7}
+.rating{display:flex;gap:var(--s5)}
+.rating dt{font-family:"DSP";font-size:clamp(3rem,5vw,5rem);line-height:.9;letter-spacing:-.04em}
+.rating dd{margin-top:10px;font-size:14px;line-height:1.5;opacity:.7}
+.photos__building{object-position:30% 70%}
+.photos__row{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;align-self:end;height:min(46svh,440px)}
+
+/* Пока ждёте, 60/40 */
+.wait{display:grid;grid-template-columns:4fr 6fr;min-height:100svh}
+.wait__text{order:-1;padding:var(--s6) var(--side);align-self:center}
+.wait__list{margin-top:var(--s5);display:grid;gap:var(--s3);max-width:44ch}
+.wait__list li{display:grid;grid-template-columns:110px 1fr;gap:var(--s2);padding-top:var(--s2);border-top:1px solid var(--line);font-size:15px;line-height:1.5;opacity:.85}
+.wait__list b{font-weight:400;color:var(--accent-text)}
+
+
+/* Адреса */
+.addresses{padding:var(--s6) var(--side)}
+.addresses__head{display:flex;justify-content:space-between;align-items:end;gap:var(--s4);margin-bottom:var(--s5)}
+.addresses__head p{opacity:.75}
+.addresses__head p a{color:var(--accent-text)}
+.addr li{display:grid;grid-template-columns:48px 1.4fr 1fr auto;align-items:center;gap:var(--s3);padding:var(--s3) 0;border-top:1px solid var(--line)}
+.addr li:last-child{border-bottom:1px solid var(--line)}
+.addr__n{font-size:13px;color:var(--accent-text)}
+.addr__a{font-family:"DSP";font-size:clamp(20px,2.2vw,32px);letter-spacing:-.02em;line-height:1.1}
+.addr__a small{display:block;margin-top:6px;font-family:"WMT";font-size:13px;letter-spacing:0;opacity:.6}
+.addr__t{text-decoration:none;font-size:16px;opacity:.85;min-height:44px;display:flex;align-items:center}
+.addr__r{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(238,238,236,.4);text-decoration:none;font-size:15px;transition:transform 520ms var(--ease),box-shadow 320ms var(--ease),color 320ms var(--ease)}
+.addr__r:hover{transform:translateX(6px);box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent-text)}
+
+/* Футер */
+.foot{padding:var(--s5) var(--side) var(--s4);display:grid;gap:var(--s4)}
+.foot__main{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--s4)}
+.foot__main a{text-decoration:none;font-size:16px}
+.foot__tel{font-family:"DSP";font-size:clamp(2.4rem,6vw,5.5rem)!important;letter-spacing:-.04em;line-height:1;color:var(--accent)}
+.foot__legal{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);font-size:13px;opacity:.6}
+
+/* Липкая кнопка на телефоне */
+.callbar{display:none}
+
+/* Cookie */
+.cookie{position:fixed;left:var(--side);bottom:var(--s3);z-index:40;max-width:460px;display:flex;align-items:center;gap:var(--s3);padding:var(--s2) var(--s2) var(--s2) var(--s3);background:var(--surface);border-radius:28px}
+.cookie[hidden]{display:none}
+.cookie p{font-size:13px;line-height:1.5}
+
+/* Появление: блюр 14 → 0, 900 мс, лестница задержек */
+.rise{opacity:0;transform:translateY(28px);filter:blur(14px)}
+.is-in.rise{opacity:1;transform:none;filter:blur(0);transition:opacity 900ms var(--ease) var(--d,0ms),transform 900ms var(--ease) var(--d,0ms),filter 900ms var(--ease) var(--d,0ms)}
+.bar .logo{--d:300ms}.bar .nav{--d:420ms}
+.hero__title{--d:900ms}.hero__sub{--d:1040ms}.hero__cta{--d:1200ms}.hero__note{--d:1250ms}.spot{--d:1300ms}
+
+@media (prefers-reduced-motion:reduce){
+  .rise,.is-in.rise{opacity:1;transform:none;filter:none;transition:none}
+  .spot__item.is-on,.panel.is-swap{animation:none}
+  html{scroll-behavior:auto}
+}
+
+/* Планшет и телефон */
+@media (max-width:900px){
+  .nav a:not(.nav__tel){display:none}
+  .services__head,.photos,.wait{grid-template-columns:1fr}
+  .services__head p{justify-self:start}
+  .panel{grid-template-columns:1fr;gap:var(--s4)}
+  .tabs{gap:var(--s3);margin-right:calc(var(--side) * -1);padding-right:var(--side)}
+  /* планшет: текст первого экрана и счётчик моек одной колонкой внизу */
+  .hero{display:flex;flex-direction:column;justify-content:flex-end;gap:var(--s3);padding:0 var(--side) var(--s4)}
+  .hero::after{-webkit-mask-image:linear-gradient(to top,#000 0%,#000 30%,transparent 72%);mask-image:linear-gradient(to top,#000 0%,#000 30%,transparent 72%)}
+  .hero__content,.spot{position:relative;left:auto;right:auto;bottom:auto;max-width:none;width:auto}
+  .hero__photo{object-position:50% 45%}
+  .photos__big{grid-row:auto;min-height:70svh}
+  .photos__row{height:38svh}
+  .wait__media{height:60svh}
+  .wait__text{order:0;padding:var(--s5) var(--side)}
+  .addresses__head{flex-direction:column;align-items:start}
+  .addr li{grid-template-columns:24px minmax(0,1fr) auto;row-gap:4px;column-gap:12px}
+  .addr__a{font-size:19px}
+  .addr__r{padding:0 16px}
+  .addr__t{grid-column:2;grid-row:2;min-height:32px}
+  .addr__r{grid-column:3;grid-row:1/3}
+}
+@media (max-width:600px){
+  /* телефон: фото отдельным блоком сверху (приём VARGEN), текст ниже на тёмном */
+  .hero{height:auto;min-height:100svh;justify-content:flex-start;padding-top:0}
+  .hero::after{display:none}
+  .hero__photo{position:relative;inset:auto;flex:1 1 44svh;min-height:44svh;width:calc(100% + var(--side) * 2);height:auto;margin:0 calc(var(--side) * -1) var(--s1);object-position:50% 66%}
+  .hero__content,.spot{text-shadow:none}
+  .hero__title{font-size:clamp(2.6rem,13vw,4.4rem);margin-bottom:var(--s2)}
+  .hero__sub{margin-bottom:var(--s2)}
+  .hero__cta .btn{flex:1 1 100%;min-height:48px}
+  .spot__top{padding-bottom:8px;margin-bottom:8px}
+  .spot__addr{font-size:22px}
+  .spot__meta{margin-top:4px;font-size:13px}
+  .price span{font-size:15px}
+  /* телефон: отступы блоков вдвое меньше, без пустых экранов между ними */
+  .services,.addresses{padding-top:var(--s4);padding-bottom:var(--s4)}
+  .wait{min-height:0}
+  .wait__list{margin-top:var(--s4)}
+  .foot{padding-top:var(--s3)}
+  .photos__text{padding:var(--s5) var(--side) var(--s4)}
+  .wait__text{padding:var(--s4) var(--side) var(--s4)}
+  .services__head,.addresses__head{margin-bottom:var(--s4)}
+  .rating{gap:var(--s4)}
+  .wait__list li{grid-template-columns:1fr;gap:4px}
+  .callbar{display:flex;position:fixed;left:var(--side);right:var(--side);bottom:14px;z-index:35;min-height:52px;align-items:center;justify-content:center;border-radius:999px;background:var(--accent);color:var(--paper);text-decoration:none;font-size:16px;transform:translateY(140%);transition:transform 620ms var(--ease)}
+  .callbar.is-on{transform:none}
+  /* cookie на телефоне: тонкая полоса у нижнего края, не закрывает кнопки; липкий звонок поднимается над ней */
+  .cookie{left:0;right:0;bottom:0;max-width:none;border-radius:0;padding:8px var(--side);gap:12px;align-items:center}
+  .cookie p{font-size:12px;line-height:1.4}
+  .cookie .btn{flex:none;min-height:44px;padding:0 18px;font-size:14px}
+  .cookie-on .callbar{bottom:76px}
+  .tabs{gap:16px;margin-right:0;padding-right:0}
+  .tab{font-size:17px;min-height:48px}
+}
+
+/* Шапка после первого экрана получает подложку, чтобы логотип не наезжал на текст */
+.bar{transition:background 320ms var(--ease),padding 520ms var(--ease)}
+.bar.is-solid{background:rgba(14,14,15,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding-top:12px;padding-bottom:12px}
+.bar.is-solid .nav,.bar.is-solid .logo{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* ПК: каждый блок ровно в экран + мягкий «доводчик» к началу блока (scroll-snap proximity) */
+@media (min-width:901px) and (min-height:600px){
+  html{scroll-snap-type:y proximity}
+  .hero,.services,.photos,.wait,.addresses{height:100svh;min-height:0;scroll-snap-align:start;overflow:hidden}
+  .foot{scroll-snap-align:end}
+
+  /* прайс: фото до/после берёт всю оставшуюся высоту */
+  .services{display:flex;flex-direction:column;padding:92px var(--side) 28px}
+  .services h2{font-size:clamp(2rem,3.6vw,3.8rem)}
+  .services__head{margin-bottom:24px}
+  .tabs{margin-bottom:20px}
+  .panel{flex:1;min-height:0;align-items:stretch}
+  .panel .ba{display:flex;flex-direction:column;min-height:0}
+  .panel .ba__frame{aspect-ratio:auto;flex:1;min-height:0}
+  .price li{padding:12px 0}
+  .services__note{margin-top:14px}
+
+  /* наши боксы: нижний ряд фото — остаток экрана */
+  .photos{min-height:0;grid-template-rows:auto minmax(0,1fr)}
+  .photos__big{min-height:0}
+  .photos__text{padding:92px var(--side) 28px}
+  .photos__row{height:auto;min-height:0;align-self:stretch}
+
+  /* зал ожидания: колонки 5/6, как у «Наших боксов» — фото встаёт ровно под край фото BMW */
+  .wait{min-height:0;grid-template-columns:5fr 6fr}
+
+  /* адреса в две колонки по три */
+  .addresses{display:flex;flex-direction:column;justify-content:center;padding:92px var(--side) 40px}
+  .addresses__head{margin-bottom:32px}
+  .addr{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s5)}
+  .addr li:nth-last-child(2){border-bottom:1px solid var(--line)}
+}
